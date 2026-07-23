@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comments</title>
+    <style>
+       
+        body{
+            background-color: rgb(166, 255, 225);
+            font-family:"Arial Rounded MT Bold", Arial, Helvetica, sans-serif;
+            font-size: 25px;
+            color:black;
+            width: 50%;
+            text-align: center;
+            padding: 20px; /* Padding to give some spacing around the form */
+        }
+
+        button{
+            font-family:"Arial Rounded MT Bold", Arial, Helvetica, sans-serif;
+            width: 171px;
+            height: 35px;
+            font-size: 25px;
+            border: 1px solid;
+            border-radius: 10px;
+            background-color: #53ebffd3;
+            border-color: #0077ff;
+        }
+        
+    </style>
+</head>
+<body>
+    {% if comments %}
+        <h1 align="center">Newest Comments:</h1>
+        {{ comments | safe }}
+    {% endif %}
+
+    <br>
+    <br>
+    <form method="POST" action="/report_all">
+        <button type="submit">Report</button>
+    </form>
+
+</body>
+</html>
